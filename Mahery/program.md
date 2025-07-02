@@ -34,7 +34,7 @@
 ### Mettre les chaines de caractere en memoire
 ```assembly
 -a100
-DB "RESULTATS de la division entre 375 et 8 : $"
+DB "RESULTATS de la division de 375 par 8 : $"
 ```
 
 ```assembly
