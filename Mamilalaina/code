@@ -1,0 +1,57 @@
+; PGM principal
+-a 100
+  mov ax,3
+  int 10               ; Efface écran (BIOS)
+  mov ax,cs
+  mov ds,ax
+  
+  mov dx,150
+  mov ah,9
+  int 21               ; Affiche "RESULTATS:"
+  
+  mov ax,177           ; 375 (décimal) = 177h
+  xor dx,dx
+  mov bx,8
+  div bx               ; AX/BX → Quotient=AX, Reste=DX
+  
+  mov dx,170
+  mov ah,9
+  int 21               ; Affiche "QUOTIENT="
+  
+  mov bl,al            ; AL = 46
+  call 130             ; Afficher quotient en binaire
+  
+  mov dx,17A
+  mov ah,9
+  int 21               ; Affiche "RESTE="
+  
+  mov bl,dl            ; DL = 7
+  call 130             ; Afficher reste en binaire
+  
+  mov ah,1
+  int 21               ; Pause clavier
+
+; SPGM affichage en binaire
+-a 130
+  mov cx,8
+  mov ah,2
+
+-a 135
+  rcl bl,1
+  mov dl,30
+  adc dl,0
+  int 21
+  loop 135
+  mov dl,13
+  int 21
+  mov dl,10
+  int 21
+  ret
+
+; Chaînes (texte à afficher)
+-e 150 "RESULTATS:",13,10,"375 / 8",13,10,"$"
+-e 170 "QUOTIENT= $"
+-e 17A "RESTE=    $"
+
+; Executer
+-g
